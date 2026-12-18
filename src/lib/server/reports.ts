@@ -1,22 +1,10 @@
 import "server-only";
 
-import { cookies } from "next/headers";
-import { jwtVerify } from "jose";
 import prisma from "@/lib/prisma";
+import { getUserIdFromToken } from "@/lib/server/session";
 
 export async function getReportUserId(): Promise<string | null> {
-    const token = (await cookies()).get("auth-token")?.value;
-    if (!token) return null;
-
-    try {
-        const secret = new TextEncoder().encode(
-            process.env.JWT_SECRET || "kaquiz-super-secret-key-change-in-production"
-        );
-        const { payload } = await jwtVerify(token, secret);
-        return typeof payload.id === "string" ? payload.id : null;
-    } catch {
-        return null;
-    }
+    return getUserIdFromToken();
 }
 
 export function getReport(id: string, hostId: string) {

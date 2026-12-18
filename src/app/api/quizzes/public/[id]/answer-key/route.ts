@@ -1,12 +1,9 @@
 import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
 import { jwtVerify } from "jose";
+import { getJwtSecret } from "@/lib/jwt-secret";
 import prisma from "@/lib/prisma";
 import type { ApiResponse } from "@/types";
-
-const JWT_SECRET = new TextEncoder().encode(
-    process.env.JWT_SECRET || "kaquiz-super-secret-key-change-in-production"
-);
 
 interface RouteParams {
     params: Promise<{ id: string }>;
@@ -28,7 +25,7 @@ export async function GET(_request: Request, { params }: RouteParams) {
         }
 
         try {
-            await jwtVerify(token, JWT_SECRET);
+            await jwtVerify(token, getJwtSecret());
         } catch {
             return jsonResponse({ success: false, error: "กรุณาเข้าสู่ระบบเพื่อดูเฉลย" }, 401);
         }

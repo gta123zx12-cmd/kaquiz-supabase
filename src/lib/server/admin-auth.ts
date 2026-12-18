@@ -1,12 +1,7 @@
 import "server-only";
 
-import { cookies } from "next/headers";
-import { jwtVerify } from "jose";
 import prisma from "@/lib/prisma";
-
-const JWT_SECRET = new TextEncoder().encode(
-    process.env.JWT_SECRET || "kaquiz-super-secret-key-change-in-production"
-);
+import { getUserIdFromToken } from "@/lib/server/session";
 
 function adminEmails(): Set<string> {
     return new Set(
@@ -22,14 +17,10 @@ export function isAdminEmail(email: string): boolean {
 }
 
 export async function getAdminUser() {
-    const token = (await cookies()).get("auth-token")?.value;
-    if (!token) return null;
+    const userId = await getUserIdFromToken();
+    if (!userId) return null;
 
     try {
-        const { payload } = await jwtVerify(token, JWT_SECRET);
-        const userId = typeof payload.id === "string" ? payload.id : null;
-        if (!userId) return null;
-
         const user = await prisma.user.findUnique({
             where: { id: userId },
             select: { id: true, email: true, name: true },

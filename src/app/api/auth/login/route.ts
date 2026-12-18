@@ -4,12 +4,10 @@ import { verifyPassword } from "@/lib/auth";
 import { loginSchema } from "@/lib/validations/auth";
 import type { ApiResponse, AuthUser } from "@/types";
 import { SignJWT } from "jose";
+import { getJwtSecret } from "@/lib/jwt-secret";
 import { cookies } from "next/headers";
 import { isAdminEmail } from "@/lib/server/admin-auth";
-
-const JWT_SECRET = new TextEncoder().encode(
-    process.env.JWT_SECRET || "kaquiz-super-secret-key-change-in-production"
-);
+import { enforceRateLimit, getClientIp } from "@/lib/server/rate-limit";
 
 export async function POST(request: NextRequest) {
     try {
@@ -28,6 +26,12 @@ export async function POST(request: NextRequest) {
         }
 
         const { email, password } = result.data;
+
+        const limited = await enforceRateLimit(request, [
+            { bucket: `login:ip:${getClientIp(request)}`, limit: 30, windowSeconds: 900 },
+            { bucket: `login:email:${email.toLowerCase()}`, limit: 10, windowSeconds: 900 },
+        ]);
+        if (limited) return limited;
 
         // Find user
         const user = await prisma.user.findUnique({
@@ -66,7 +70,7 @@ export async function POST(request: NextRequest) {
             .setProtectedHeader({ alg: "HS256" })
             .setIssuedAt()
             .setExpirationTime("30d")
-            .sign(JWT_SECRET);
+            .sign(getJwtSecret());
 
         // Set cookie
         const cookieStore = await cookies();

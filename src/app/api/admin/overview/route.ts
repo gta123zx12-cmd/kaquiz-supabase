@@ -1,9 +1,10 @@
-import { NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
 import { getAdminUser } from "@/lib/server/admin-auth";
+import { enforceRateLimit } from "@/lib/server/rate-limit";
 import type { ApiResponse } from "@/types";
 
-export async function GET() {
+export async function GET(request: NextRequest) {
     const admin = await getAdminUser();
     if (!admin) {
         return NextResponse.json<ApiResponse>(
@@ -11,6 +12,11 @@ export async function GET() {
             { status: 403 }
         );
     }
+
+    const limited = await enforceRateLimit(request, [
+        { bucket: `admin:overview:${admin.id}`, limit: 120, windowSeconds: 60 },
+    ]);
+    if (limited) return limited;
 
     try {
         const activeStatuses = ["LOBBY", "PLAYING", "QUESTION", "SHOWING_ANSWER", "LEADERBOARD"] as const;

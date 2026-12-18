@@ -1,26 +1,7 @@
 import { NextResponse } from "next/server";
-import { cookies } from "next/headers";
-import { jwtVerify } from "jose";
 import prisma from "@/lib/prisma";
+import { getUserIdFromToken as getUserFromToken } from "@/lib/server/session";
 import type { ApiResponse } from "@/types";
-
-const JWT_SECRET = new TextEncoder().encode(
-    process.env.JWT_SECRET || "kaquiz-super-secret-key-change-in-production"
-);
-
-async function getUserFromToken() {
-    const cookieStore = await cookies();
-    const token = cookieStore.get("auth-token")?.value;
-
-    if (!token) return null;
-
-    try {
-        const { payload } = await jwtVerify(token, JWT_SECRET);
-        return payload.id as string;
-    } catch {
-        return null;
-    }
-}
 
 // GET /api/reports - Get all game sessions for current user
 export async function GET() {

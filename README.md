@@ -276,8 +276,8 @@ Production build จะใช้ `prisma migrate deploy` ก่อน Next.js bu
 - รองรับคำถามแบบพิมพ์คำตอบครบวงจร
 - แสดงรูปคำถามระหว่างเล่น
 - เพิ่มรายงานเชิงลึกเพิ่มเติมจาก CSV export
-- เพิ่ม rate limiting สำหรับ auth, AI และ game APIs
 - พิจารณา private Realtime channel + RLS บน `realtime.messages` หากต้องการจำกัดผู้ส่ง event ต่อห้อง
+- พิจารณา rate limiting แบบ distributed/WAF เพิ่มเติมหากมี traffic สูง (ปัจจุบันเก็บ fixed-window counters ใน Postgres)
 - เพิ่ม automated tests
 
 ## เอกสารเพิ่มเติม

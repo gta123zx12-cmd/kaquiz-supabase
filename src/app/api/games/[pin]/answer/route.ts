@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
 import { SubmitAnswerError, submitGameAnswer } from "@/lib/server/submit-game-answer";
 import { broadcastGameUpdate } from "@/lib/server/realtime-broadcast";
+import { enforceRateLimit, getClientIp } from "@/lib/server/rate-limit";
 import type { ApiResponse } from "@/types";
 
 interface RouteParams {
@@ -21,7 +22,20 @@ export async function POST(request: NextRequest, { params }: RouteParams) {
                 { status: 400 }
             );
         }
-        const data = await submitGameAnswer(prisma, pin, body);
+        const receivedAt = Date.now();
+        const playerId =
+            body && typeof body === "object" && !Array.isArray(body) &&
+            typeof (body as { playerId?: unknown }).playerId === "string"
+                ? (body as { playerId: string }).playerId
+                : null;
+
+        const limited = await enforceRateLimit(request, [
+            { bucket: `answer:player:${playerId ?? getClientIp(request)}`, limit: 120, windowSeconds: 60 },
+            { bucket: `answer:ip:${getClientIp(request)}`, limit: 1200, windowSeconds: 60 },
+        ]);
+        if (limited) return limited;
+
+        const data = await submitGameAnswer(prisma, pin, body, () => receivedAt);
         await broadcastGameUpdate(pin, "answer");
         return NextResponse.json<ApiResponse>({ success: true, data });
     } catch (error) {

@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
 import { joinGameSchema } from "@/lib/validations/game";
 import { broadcastGameUpdate } from "@/lib/server/realtime-broadcast";
+import { enforceRateLimit, getClientIp } from "@/lib/server/rate-limit";
 import type { ApiResponse } from "@/types";
 
 interface RouteParams {
@@ -12,6 +13,12 @@ interface RouteParams {
 export async function POST(request: NextRequest, { params }: RouteParams) {
     try {
         const { pin } = await params;
+
+        const limited = await enforceRateLimit(request, [
+            { bucket: `join:ip:${getClientIp(request)}`, limit: 300, windowSeconds: 60 },
+        ]);
+        if (limited) return limited;
+
         const body = await request.json();
 
         // Validate input

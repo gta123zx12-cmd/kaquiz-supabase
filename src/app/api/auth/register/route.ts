@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
 import { hashPassword } from "@/lib/auth";
 import { registerSchema } from "@/lib/validations/auth";
+import { enforceRateLimit, getClientIp } from "@/lib/server/rate-limit";
 import type { ApiResponse, AuthUser } from "@/types";
 
 export async function POST(request: NextRequest) {
@@ -21,6 +22,12 @@ export async function POST(request: NextRequest) {
         }
 
         const { name, email, password } = result.data;
+
+        const limited = await enforceRateLimit(request, [
+            { bucket: `register:ip:${getClientIp(request)}`, limit: 10, windowSeconds: 3600 },
+            { bucket: `register:email:${email.toLowerCase()}`, limit: 5, windowSeconds: 3600 },
+        ]);
+        if (limited) return limited;
 
         // Check if user already exists
         const existingUser = await prisma.user.findUnique({

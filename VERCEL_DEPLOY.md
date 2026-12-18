@@ -41,6 +41,7 @@ KaQuiz runs as a single Next.js app on Vercel with **Supabase Postgres + Supabas
 - Broadcast payloads contain only a `reason` (`session`, `player_joined`, `answer`); REST API remains the source of truth.
 - When Realtime is disconnected, the UI falls back to a slow 8-second poll and refreshes on reconnect/visibility changes.
 - Tables in the exposed `public` schema have RLS enabled and default grants revoked from `anon`/`authenticated` in migration `20261218000000_enable_rls_lockdown`.
+- Auth, AI, game, and admin endpoints use DB-backed fixed-window rate limiting (`rate_limits` table, migration `20261218020000_add_rate_limits`). If the store is unavailable the limiter logs and fails open so the game stays available.
 
 ## AI generation and the 300s function limit
 

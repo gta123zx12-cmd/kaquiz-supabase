@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
 import { getAdminUser, isAdminEmail } from "@/lib/server/admin-auth";
+import { enforceRateLimit } from "@/lib/server/rate-limit";
 import type { ApiResponse } from "@/types";
 
 type AdminAction = "DELETE_USER" | "DELETE_QUIZ" | "END_SESSION";
@@ -26,6 +27,11 @@ export async function POST(request: NextRequest) {
             { status: 403 }
         );
     }
+
+    const limited = await enforceRateLimit(request, [
+        { bucket: `admin:actions:${admin.id}`, limit: 60, windowSeconds: 60 },
+    ]);
+    if (limited) return limited;
 
     try {
         const body = (await request.json()) as { action?: AdminAction; targetId?: string; force?: boolean };

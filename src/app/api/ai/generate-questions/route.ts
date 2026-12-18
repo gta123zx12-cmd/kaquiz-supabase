@@ -10,6 +10,8 @@ import {
     type ProviderName,
 } from "@/lib/ai/model-resolver";
 import { areQuestionsSimilar, dedupeQuestions } from "@/lib/ai/question-dedupe";
+import { enforceRateLimit, getClientIp } from "@/lib/server/rate-limit";
+import { getUserIdFromToken } from "@/lib/server/session";
 
 
 /**
@@ -754,6 +756,20 @@ async function runGeneration({
 
 export async function POST(req: NextRequest) {
     try {
+        const userId = await getUserIdFromToken();
+        if (!userId) {
+            return NextResponse.json(
+                { success: false, error: "กรุณาเข้าสู่ระบบก่อนสร้างคำถามด้วย AI" },
+                { status: 401 }
+            );
+        }
+
+        const limited = await enforceRateLimit(req, [
+            { bucket: `ai:user:${userId}`, limit: 60, windowSeconds: 3600 },
+            { bucket: `ai:ip:${getClientIp(req)}`, limit: 120, windowSeconds: 3600 },
+        ]);
+        if (limited) return limited;
+
         const body = await req.json();
         const { topic, count, difficulty = "medium", existingQuestions = [], sourceText } = body;
         const wantsStream = body.stream === true;

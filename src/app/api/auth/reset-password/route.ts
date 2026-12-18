@@ -4,6 +4,7 @@ import { hashPassword } from "@/lib/auth";
 import { resetPasswordSchema } from "@/lib/validations/auth";
 import type { ApiResponse } from "@/types";
 import { isAdminEmail } from "@/lib/server/admin-auth";
+import { enforceRateLimit, getClientIp } from "@/lib/server/rate-limit";
 
 export async function POST(request: NextRequest) {
     try {
@@ -22,6 +23,12 @@ export async function POST(request: NextRequest) {
                 { status: 403 }
             );
         }
+
+        const limited = await enforceRateLimit(request, [
+            { bucket: `reset-password:ip:${getClientIp(request)}`, limit: 10, windowSeconds: 900 },
+            { bucket: `reset-password:email:${email}`, limit: 5, windowSeconds: 900 },
+        ]);
+        if (limited) return limited;
 
         const user = await prisma.user.findUnique({
             where: { email },

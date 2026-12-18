@@ -1,28 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
-import { cookies } from "next/headers";
-import { jwtVerify } from "jose";
 import prisma from "@/lib/prisma";
 import { broadcastGameUpdate } from "@/lib/server/realtime-broadcast";
+import { getUserIdFromToken as getUserFromToken } from "@/lib/server/session";
+import { enforceRateLimit, getClientIp } from "@/lib/server/rate-limit";
 import type { ApiResponse } from "@/types";
 
-
-const JWT_SECRET = new TextEncoder().encode(
-    process.env.JWT_SECRET || "kaquiz-super-secret-key-change-in-production"
-);
-
-async function getUserFromToken() {
-    const cookieStore = await cookies();
-    const token = cookieStore.get("auth-token")?.value;
-
-    if (!token) return null;
-
-    try {
-        const { payload } = await jwtVerify(token, JWT_SECRET);
-        return payload.id as string;
-    } catch {
-        return null;
-    }
-}
 
 interface RouteParams {
     params: Promise<{ pin: string }>;
@@ -32,6 +14,11 @@ interface RouteParams {
 export async function GET(request: NextRequest, { params }: RouteParams) {
     try {
         const { pin } = await params;
+
+        const limited = await enforceRateLimit(request, [
+            { bucket: `game-state:ip:${getClientIp(request)}`, limit: 1200, windowSeconds: 60 },
+        ]);
+        if (limited) return limited;
 
         const gameSession = await prisma.gameSession.findUnique({
             where: { pin },
@@ -143,6 +130,11 @@ export async function PUT(request: NextRequest, { params }: RouteParams) {
                 { status: 403 }
             );
         }
+
+        const limited = await enforceRateLimit(request, [
+            { bucket: `game-state-update:user:${userId}`, limit: 120, windowSeconds: 60 },
+        ]);
+        if (limited) return limited;
 
         const body = await request.json();
         const { status, currentQuestionIndex } = body;

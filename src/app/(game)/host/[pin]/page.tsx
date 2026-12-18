@@ -100,6 +100,8 @@ export default function HostGamePage({ params }: { params: Promise<{ pin: string
     const [isUpdating, setIsUpdating] = useState(false);
     const isUpdatingRef = useRef(false); // ref version to avoid stale closure
     const lastUpdateRef = useRef<number>(Date.now());
+    const fetchInFlightRef = useRef(false);
+    const refreshQueuedRef = useRef(false);
     const [timeRemaining, setTimeRemaining] = useState(0);
     const [answeredCount, setAnsweredCount] = useState(0);
     const [isMuted, setIsMuted] = useState(false);
@@ -285,19 +287,22 @@ export default function HostGamePage({ params }: { params: Promise<{ pin: string
     }, [gameData?.status, playSound]);
 
     const fetchGame = async () => {
+        if (fetchInFlightRef.current) {
+            refreshQueuedRef.current = true;
+            return;
+        }
+        fetchInFlightRef.current = true;
         const fetchTime = Date.now();
         try {
             const res = await fetch(`/api/games/${pin}/host`);
             const data = await res.json();
 
             if (data.success) {
-                if (isUpdatingRef.current) return;
                 // Ignore if a manual update happened AFTER this fetch started
                 if (lastUpdateRef.current > fetchTime) return;
 
                 setGameData(data.data);
-            
-                // --- ADDED FOR POLLING (Without WebSockets) ---
+
                 if (data.data.status === "QUESTION") {
                     const currentQ = data.data.quiz.questions[data.data.currentQuestionIndex];
                     if (currentQ?.playerAnswers) {
@@ -314,9 +319,14 @@ export default function HostGamePage({ params }: { params: Promise<{ pin: string
                 router.push("/quizzes");
             }
         } catch {
-            // Silent fail
+            // Silent fail; the safety poll retries
         } finally {
+            fetchInFlightRef.current = false;
             setIsLoading(false);
+            if (refreshQueuedRef.current) {
+                refreshQueuedRef.current = false;
+                void fetchGame();
+            }
         }
     };
 
@@ -340,11 +350,13 @@ export default function HostGamePage({ params }: { params: Promise<{ pin: string
         const online = () => { void fetchGame(); };
         window.addEventListener("online", online);
         document.addEventListener("visibilitychange", resume);
-        const fallback = isRealtimeConnected
-            ? null
-            : window.setInterval(() => { void fetchGame(); }, 8000);
+        // Safety net: slow sync even when Realtime is connected, faster while disconnected.
+        const fallback = window.setInterval(
+            () => { void fetchGame(); },
+            isRealtimeConnected ? 30000 : 8000
+        );
         return () => {
-            if (fallback) window.clearInterval(fallback);
+            window.clearInterval(fallback);
             window.removeEventListener("online", online);
             document.removeEventListener("visibilitychange", resume);
         };

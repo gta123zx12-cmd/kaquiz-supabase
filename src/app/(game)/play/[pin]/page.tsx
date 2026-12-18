@@ -108,6 +108,7 @@ export default function PlayPage({ params }: { params: Promise<{ pin: string }> 
     const submittingRef = useRef(false);
     const submissionControllerRef = useRef<AbortController | null>(null);
     const pollControllerRef = useRef<AbortController | null>(null);
+    const refreshQueuedRef = useRef(false);
     const latestGameRef = useRef<GameData | null>(null);
     const serverOffsetRef = useRef(0);
     const [timeRemaining, setTimeRemaining] = useState(0);
@@ -205,7 +206,10 @@ export default function PlayPage({ params }: { params: Promise<{ pin: string }> 
     }, [gameData, playerId]);
 
     const fetchGame = async () => {
-        if (pollControllerRef.current) return;
+        if (pollControllerRef.current) {
+            refreshQueuedRef.current = true;
+            return;
+        }
         const controller = new AbortController();
         pollControllerRef.current = controller;
         const timeout = setTimeout(() => controller.abort(), 8000);
@@ -241,6 +245,10 @@ export default function PlayPage({ params }: { params: Promise<{ pin: string }> 
             if (pollControllerRef.current === controller) {
                 pollControllerRef.current = null;
                 setIsLoading(false);
+                if (refreshQueuedRef.current) {
+                    refreshQueuedRef.current = false;
+                    void fetchGame();
+                }
             }
         }
     };
@@ -256,7 +264,7 @@ export default function PlayPage({ params }: { params: Promise<{ pin: string }> 
         enabled: !isLoading,
     });
 
-    // Realtime Broadcast drives updates; fall back to a slow poll only while disconnected.
+    // Realtime Broadcast drives updates; a slow safety poll covers missed events or drops.
     useEffect(() => {
         const resume = () => {
             if (document.visibilityState === "visible") void fetchGame();
@@ -270,11 +278,12 @@ export default function PlayPage({ params }: { params: Promise<{ pin: string }> 
         window.addEventListener("online", online);
         window.addEventListener("offline", offline);
         document.addEventListener("visibilitychange", resume);
-        const fallback = isRealtimeConnected
-            ? null
-            : window.setInterval(() => { void fetchGame(); }, 8000);
+        const fallback = window.setInterval(
+            () => { void fetchGame(); },
+            isRealtimeConnected ? 30000 : 8000
+        );
         return () => {
-            if (fallback) window.clearInterval(fallback);
+            window.clearInterval(fallback);
             window.removeEventListener("online", online);
             window.removeEventListener("offline", offline);
             document.removeEventListener("visibilitychange", resume);

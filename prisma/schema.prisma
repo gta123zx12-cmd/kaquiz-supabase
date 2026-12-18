@@ -66,6 +66,19 @@ model Quiz {
 }
 
 // ========================================
+// Rate Limit Model (fixed-window counters)
+// ========================================
+
+model RateLimit {
+  key     String   @id
+  count   Int      @default(0)
+  resetAt DateTime
+
+  @@index([resetAt])
+  @@map("rate_limits")
+}
+
+// ========================================
 // Question Model
 // ========================================
 

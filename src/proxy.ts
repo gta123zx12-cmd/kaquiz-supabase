@@ -1,10 +1,9 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import { jwtVerify } from "jose";
+import { getJwtSecret } from "@/lib/jwt-secret";
 
-const JWT_SECRET = new TextEncoder().encode(
-    process.env.JWT_SECRET || "kaquiz-super-secret-key-change-in-production"
-);
+
 
 // Routes that require authentication
 const protectedRoutes = ["/dashboard", "/quizzes", "/reports", "/settings", "/admin"];
@@ -20,7 +19,7 @@ export async function proxy(request: NextRequest) {
     let isAuthenticated = false;
     if (token) {
         try {
-            await jwtVerify(token, JWT_SECRET);
+            await jwtVerify(token, getJwtSecret());
             isAuthenticated = true;
         } catch {
             // Token is invalid

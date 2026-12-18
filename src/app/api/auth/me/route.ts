@@ -1,13 +1,10 @@
 import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
 import { jwtVerify } from "jose";
+import { getJwtSecret } from "@/lib/jwt-secret";
 import prisma from "@/lib/prisma";
 import type { ApiResponse, AuthUser } from "@/types";
 import { isAdminEmail } from "@/lib/server/admin-auth";
-
-const JWT_SECRET = new TextEncoder().encode(
-    process.env.JWT_SECRET || "kaquiz-super-secret-key-change-in-production"
-);
 
 export async function GET() {
     try {
@@ -25,7 +22,7 @@ export async function GET() {
         }
 
         // Verify token
-        const { payload } = await jwtVerify(token, JWT_SECRET);
+        const { payload } = await jwtVerify(token, getJwtSecret());
         const userId = payload.id as string;
 
         // Get user from database
