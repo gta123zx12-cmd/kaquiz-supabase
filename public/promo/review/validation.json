@@ -1,0 +1,18 @@
+{
+  "frames": 1200,
+  "fps": 60,
+  "duration": 20,
+  "size": [
+    1080,
+    1920
+  ],
+  "bpm": 150,
+  "fonts": {
+    "thai": true,
+    "pixel": true
+  },
+  "overflow": [],
+  "min_frame_std": 29.97678132846713,
+  "decode": "passed",
+  "visual_review": "Scene stills and transition contact sheets; all-frame decode and layout checks."
+}

@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#6234dc" />
+  <meta name="description" content="Pixel Paws — โลกเล็ก ๆ ของแมวพิกเซล ให้อาหารน้องแมว เลือกเพื่อนตัวโปรด และตามหาแมวที่เข้ากับคุณ" />
+  <title>Pixel Paws — Arcade Edition 🕹️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root{--cream:#f7efd9;--paper:#fff9e9;--ink:#292b43;--muted:#77768a;--purple:#7764aa;--pink:#f0a4ae;--peach:#ffd2a4;--mint:#c2dfc1;--gold:#ffcb77;--line:#292b43;--shadow:#292b43;--pixel:'Press Start 2P',monospace;--thai:'IBM Plex Sans Thai',Tahoma,sans-serif}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-width:320px;background:var(--cream);color:var(--ink);font-family:var(--thai);overflow-x:hidden}button,a{touch-action:manipulation}button{font:inherit;cursor:pointer}a{color:inherit;text-decoration:none}button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px dashed #d45b6d;outline-offset:5px}::selection{background:#f0a4ae;color:#292b43}
+    .grain{position:fixed;inset:0;z-index:50;pointer-events:none;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.65' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.2'/%3E%3C/svg%3E")}.site-shell{width:min(1160px,calc(100% - 48px));margin:auto}.pixel{font-family:var(--pixel);letter-spacing:-.045em}.topbar{height:85px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;align-items:center;gap:12px;font:13px/1.7 var(--pixel);letter-spacing:-.5px;white-space:nowrap}.brand-mark{width:43px;height:43px;display:grid;place-items:center;background:var(--purple);border:3px solid var(--line);box-shadow:4px 4px 0 var(--line);color:white;font:23px var(--thai)}.brand-mark svg{width:31px;height:31px;image-rendering:pixelated}nav{display:flex;align-items:center;gap:36px}nav a{font-size:13px;font-weight:700;transition:color .2s}nav a:hover{color:#b4566b}.top-right{display:flex;align-items:center;gap:13px}.mode-button,.sound-button{min-width:42px;height:42px;background:var(--paper);border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);display:grid;place-items:center;font-size:18px}.mode-button:hover,.sound-button:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}.nav-cta{background:var(--pink);border:2px solid var(--ink);padding:11px 16px;box-shadow:4px 4px 0 var(--ink);font-size:12px;font-weight:700;white-space:nowrap}.nav-cta:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--ink)}
+    .hero{padding:38px 0 82px;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:54px}.eyebrow{display:inline-flex;align-items:center;gap:10px;border:2px solid var(--ink);background:#fff6df;padding:10px 12px;box-shadow:3px 3px 0 var(--ink);font:9px/1.6 var(--pixel);letter-spacing:0}.live-dot{width:8px;height:8px;background:#80b98a;box-shadow:0 0 0 3px #dbf1d7;animation:pulse 1.7s infinite}.hero h1{font-size:clamp(37px,4.8vw,65px);line-height:1.38;letter-spacing:-2.8px;margin:29px 0 19px;font-weight:700}.hero h1 em{font-style:normal;color:#b16a8b;position:relative;white-space:nowrap}.hero h1 em::after{content:'';position:absolute;bottom:0;left:0;width:100%;height:7px;background:var(--gold);z-index:-1}.intro{font-size:15px;line-height:2.05;color:#55566c;max-width:470px;margin:0 0 28px}.hero-actions{display:flex;flex-wrap:wrap;gap:15px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:51px;padding:13px 18px;border:2px solid var(--ink);box-shadow:5px 5px 0 var(--ink);font-size:13px;font-weight:700;transition:transform .15s,box-shadow .15s;background:var(--paper)}.btn:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}.btn:active{transform:translate(4px,4px);box-shadow:1px 1px 0 var(--ink)}.btn-primary{background:var(--purple);color:#fff}.btn-secondary{background:#fff5df}.hero-stats{display:flex;align-items:center;gap:25px;margin-top:43px;flex-wrap:wrap}.stat{display:flex;align-items:center;gap:10px}.stat-icon{font-size:26px}.stat b{display:block;font:14px var(--pixel);margin-bottom:8px}.stat small{font-size:11px;color:#77768a}.stat-sep{width:1px;height:31px;background:#d9cbb6}
+    .game-wrap{position:relative;isolation:isolate}.game-wrap::before{content:'';position:absolute;inset:23px -14px -16px 15px;background:#e9caac;border:3px solid var(--ink);box-shadow:9px 9px 0 var(--ink);z-index:-1}.game-window{height:488px;border:3px solid var(--ink);box-shadow:7px 7px 0 var(--ink);position:relative;overflow:hidden;background:#f5c0a7;transition:background .3s}.game-top{position:absolute;top:0;left:0;right:0;height:42px;background:#fff5db;border-bottom:3px solid var(--ink);display:flex;align-items:center;justify-content:space-between;padding:0 14px;z-index:6}.game-top .pixel{font-size:9px}.game-lights{display:flex;gap:6px}.game-lights i{width:10px;height:10px;border:2px solid var(--ink);background:#f2a6a5}.game-lights i:nth-child(2){background:#f5d18c}.game-lights i:nth-child(3){background:#a5ccad}.sky{position:absolute;inset:42px 0 110px;background:linear-gradient(#f6c3ae 0 52%,#ffd6ad 52%);overflow:hidden;transition:background .3s}.sun{position:absolute;width:74px;height:74px;background:#ffe5a2;top:38px;right:65px;box-shadow:0 0 0 9px #ffe5a23d;clip-path:polygon(15% 0,85% 0,85% 15%,100% 15%,100% 85%,85% 85%,85% 100%,15% 100%,15% 85%,0 85%,0 15%,15% 15%);transition:background .3s}.cloud{position:absolute;width:82px;height:24px;background:#fff5dc;top:82px;left:48px;box-shadow:17px -15px 0 #fff5dc,40px -8px 0 #fff5dc,12px 8px 0 #fff5dc;animation:drift 6s ease-in-out infinite alternate}.cloud.cloud-2{left:auto;right:43px;top:135px;transform:scale(.7);animation-delay:-2s}.buildings{position:absolute;bottom:0;left:0;right:0;height:140px;display:flex;align-items:end;gap:9px;padding:0 16px}.building{position:relative;width:17%;height:92px;background:#ad87a3;border:3px solid #796b92;border-bottom:0}.building:nth-child(2){height:133px;background:#a68fae}.building:nth-child(3){height:112px;background:#a779a0}.building:nth-child(4){height:145px;background:#a98fa9}.building:nth-child(5){height:107px;background:#9d84a5}.building:nth-child(6){height:124px;background:#987b9c}.building::after{content:'';position:absolute;inset:13px 12px 9px;background:repeating-linear-gradient(90deg,#ffdfb3 0 9px,transparent 9px 20px);opacity:.78;mask-image:repeating-linear-gradient(#000 0 10px,transparent 10px 22px)}.room-floor{position:absolute;left:0;right:0;bottom:0;height:117px;background:#d49c80;border-top:3px solid var(--ink)}.room-floor::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 65px,#ad7d65 65px 68px,transparent 68px 132px);opacity:.55}.floor-rug{position:absolute;bottom:36px;left:50%;width:290px;height:36px;transform:translateX(-50%);background:#f9dcac;border:3px solid #93716d;box-shadow:0 5px 0 #ad7d65}.shelf{position:absolute;bottom:125px;left:34px;width:92px;height:10px;background:#785f75;border:2px solid var(--ink);z-index:2;box-shadow:0 8px 0 #c8967e}.shelf::before{content:'';position:absolute;bottom:10px;left:9px;width:15px;height:25px;background:#9bc4a7;border:2px solid var(--ink);box-shadow:23px 5px 0 -1px #dfb8c2,46px -4px 0 -1px #f7d789}.plant{position:absolute;bottom:105px;right:28px;width:58px;height:86px;z-index:3}.plant .pot{position:absolute;bottom:0;left:13px;width:40px;height:37px;background:#f4b57e;border:3px solid var(--ink);clip-path:polygon(0 0,100% 0,87% 100%,13% 100%)}.plant .stem{position:absolute;left:30px;bottom:36px;width:5px;height:49px;background:#436c55}.plant .leaf{position:absolute;width:23px;height:13px;background:#6da17e;border:2px solid #466b58;left:12px;bottom:60px;transform:rotate(25deg)}.plant .leaf:nth-child(4){left:32px;bottom:49px;transform:rotate(-29deg)}.plant .leaf:nth-child(5){left:20px;bottom:75px;transform:rotate(-20deg)}.hero-cat{position:absolute;z-index:4;width:242px;left:50%;bottom:63px;transform:translateX(-50%);filter:drop-shadow(0 8px 0 #7e627855);animation:cat-breathe 2.6s ease-in-out infinite;cursor:pointer;user-select:none}.hero-cat svg{width:100%;display:block;image-rendering:pixelated}.hero-cat.feed{animation:jump .48s steps(4) 2}.speech{position:absolute;left:38px;top:85px;z-index:5;background:#fff9e9;border:3px solid var(--ink);padding:12px 14px;box-shadow:4px 4px 0 var(--ink);font:10px/1.8 var(--pixel);transform:rotate(-3deg)}.speech::after{content:'';position:absolute;bottom:-13px;left:20px;width:13px;height:13px;background:#fff9e9;border-right:3px solid var(--ink);border-bottom:3px solid var(--ink);transform:rotate(45deg)}.game-ui{position:absolute;z-index:8;bottom:13px;left:15px;right:15px;display:flex;align-items:center;justify-content:space-between;gap:10px}.level-pill{padding:8px 10px;border:2px solid var(--ink);background:#fff7e5;box-shadow:3px 3px 0 var(--ink);font:8px var(--pixel)}.feed-btn{padding:8px 12px;border:2px solid var(--ink);background:#f2a8ac;box-shadow:3px 3px 0 var(--ink);font-size:11px;font-weight:700}.feed-btn:hover{background:#ffccca}.flying-heart{position:absolute;z-index:9;pointer-events:none;font-size:28px;left:50%;bottom:200px;animation:heart-float .9s ease-out forwards}.game-note{position:absolute;right:-22px;bottom:-38px;z-index:7;transform:rotate(5deg);background:#f4d991;border:2px solid var(--ink);padding:13px 16px;font:9px/1.65 var(--pixel);box-shadow:4px 4px 0 var(--ink)}
+    .marquee{border-block:3px solid var(--ink);background:var(--pink);overflow:hidden}.marquee-track{display:flex;width:max-content;gap:44px;padding:17px 0;animation:marquee 25s linear infinite}.marquee span{font:10px var(--pixel);white-space:nowrap}.section{padding:95px 0}.section-heading{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:34px}.overline{color:#a16a8c;font:10px var(--pixel);line-height:1.8}.section-heading h2,.match-copy h2{font-size:clamp(29px,3.7vw,44px);line-height:1.4;letter-spacing:-1.3px;margin:9px 0 0}.section-heading p{font-size:13px;color:var(--muted);margin:0 0 7px}.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px}.filter{background:#fff8e9;border:2px solid var(--ink);padding:9px 15px;box-shadow:3px 3px 0 var(--ink);font-size:12px;font-weight:700}.filter.active{background:#8d79af;color:#fff}.cats-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}.cat-card{background:var(--paper);border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink);overflow:hidden;transition:transform .18s,box-shadow .18s}.cat-card:hover,.cat-card.highlight{transform:translate(-3px,-4px);box-shadow:9px 10px 0 var(--ink)}.cat-art{height:195px;background:var(--card-bg,#f6c3bc);border-bottom:3px solid var(--ink);display:grid;place-items:center;position:relative;overflow:hidden}.cat-art::before{content:'';position:absolute;width:190px;height:190px;border:3px dashed #ffffff82;border-radius:50%}.cat-art::after{content:'';position:absolute;bottom:25px;width:120px;height:12px;background:#292b4322;border-radius:50%}.cat-art svg{width:170px;height:170px;position:relative;z-index:1;image-rendering:pixelated;transition:transform .3s}.cat-card:hover .cat-art svg{transform:translateY(-7px) rotate(-3deg)}.cat-number{position:absolute;z-index:2;top:13px;left:13px;background:#fff9e9;border:2px solid var(--ink);padding:6px 8px;font:9px var(--pixel)}.fav-button{position:absolute;z-index:3;top:11px;right:12px;width:34px;height:34px;border:2px solid var(--ink);background:#fff9e9;display:grid;place-items:center;font-size:17px}.fav-button[aria-pressed=true]{background:#f7adb5;color:#9c2b51}.cat-content{padding:21px}.cat-topline{display:flex;align-items:center;justify-content:space-between;gap:8px}.cat-topline h3{margin:0;font-size:21px;letter-spacing:-.6px}.cat-age{font-size:11px;background:#f5e5cb;border:1.5px solid var(--ink);padding:4px 8px;white-space:nowrap}.cat-personality{margin:11px 0 17px;font-size:12px;color:#626077;min-height:22px}.cat-bottom{display:flex;align-items:center;justify-content:space-between;border-top:1px dashed #d8cbb9;padding-top:14px}.cat-mood{font:8px var(--pixel);color:#9b7290}.cat-open{background:none;border:0;padding:7px 0 7px 9px;font-size:12px;font-weight:700;color:#584587}.cat-open:hover{text-decoration:underline}.empty{grid-column:1/-1;border:3px dashed var(--ink);padding:50px 20px;text-align:center;background:#fff8e9}.empty p{color:var(--muted)}.empty button{background:var(--pink);border:2px solid var(--ink);padding:10px 18px;font-weight:700}
+    .match-section{margin:10px auto 110px;background:#c8dcb9;border:3px solid var(--ink);box-shadow:9px 9px 0 var(--ink);display:grid;grid-template-columns:1.05fr .95fr;overflow:hidden}.match-copy{padding:62px 52px}.match-copy p{color:#53634e;font-size:14px;line-height:2;max-width:430px}.mood-buttons{display:flex;gap:10px;flex-wrap:wrap;margin:26px 0 18px}.mood-button{background:#fff9e7;border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);padding:11px 13px;font-size:12px;font-weight:700}.mood-button:hover,.mood-button.selected{background:#f0b4b6;transform:translate(-1px,-1px)}.match-result{min-height:33px;font-size:13px;font-weight:600}.match-art{min-height:378px;border-left:3px solid var(--ink);background:#9cbca3;position:relative;overflow:hidden;display:grid;place-items:center}.match-art::before{content:'';position:absolute;inset:25px;border:3px dashed #e1f1ce;opacity:.6}.match-art::after{content:'MATCH FOUND!';position:absolute;top:25px;left:25px;transform:rotate(-5deg);background:#f7deac;border:2px solid var(--ink);padding:12px 10px;font:9px var(--pixel);box-shadow:4px 4px 0 var(--ink)}.match-sprite{z-index:1;width:min(75%,285px);filter:drop-shadow(12px 13px 0 #577b6b65);animation:cat-breathe 3s ease-in-out infinite}.match-sprite svg{width:100%;image-rendering:pixelated}.match-spark{position:absolute;font:24px var(--pixel);color:#f4dfac}.match-spark.a{top:83px;right:30px}.match-spark.b{bottom:54px;left:44px}.footer{border-top:3px solid var(--ink);padding:33px 0 38px;background:#f0e3c8}.footer-inner{display:flex;justify-content:space-between;align-items:center;gap:20px}.footer p{font-size:12px;color:#676477;margin:8px 0 0}.footer-right{font:9px/1.8 var(--pixel);text-align:right;color:#766b79}.footer-heart{color:#bd7183}
+    dialog{border:3px solid var(--ink);padding:0;width:min(470px,calc(100% - 28px));max-height:min(90vh,740px);box-shadow:10px 10px 0 var(--ink);background:var(--paper);color:var(--ink)}dialog::backdrop{background:#23243dba;backdrop-filter:blur(3px)}.modal-art{height:190px;display:grid;place-items:center;position:relative;border-bottom:3px solid var(--ink)}.modal-art svg{height:175px;width:175px;image-rendering:pixelated}.modal-close{position:absolute;right:13px;top:13px;background:#fff9e9;border:2px solid var(--ink);width:34px;height:34px;font:20px var(--thai)}.modal-copy{padding:26px}.modal-copy h3{margin:0 0 6px;font-size:27px}.modal-copy p{line-height:1.9;font-size:14px;color:#59586b}.modal-tags{display:flex;gap:8px;flex-wrap:wrap;margin:17px 0 23px}.modal-tags span{background:#f3e4ce;border:1.5px solid var(--ink);padding:5px 9px;font-size:12px}.modal-copy .btn{width:100%}.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,30px);opacity:0;pointer-events:none;z-index:80;background:#292b43;color:#fff9e9;padding:13px 20px;border:2px solid #fff9e9;box-shadow:5px 5px 0 #e8b9b1;font-size:13px;font-weight:700;transition:transform .2s,opacity .2s;max-width:calc(100% - 32px);text-align:center}.toast.show{transform:translate(-50%,0);opacity:1}
+    body.night{--cream:#252a43;--paper:#393a55;--ink:#f5eacb;--muted:#cdc2cd;--line:#f5eacb;--shadow:#f5eacb;color:#f5eacb}body.night .brand-mark,body.night .btn-primary{background:#7764aa}body.night .intro,body.night .stat small,body.night .cat-personality,body.night .section-heading p,body.night .match-copy p,body.night .modal-copy p,body.night .footer p{color:#ddd0d1}body.night .eyebrow,body.night .game-top,body.night .mode-button,body.night .nav-cta,body.night .btn-secondary,body.night .filter,body.night .cat-age,body.night .fav-button,body.night .modal-close,body.night .mood-button,body.night .level-pill,body.night .speech,body.night .empty,body.night .empty button{background:#444664;color:#fff3d7}body.night .sky{background:linear-gradient(#444b77 0 55%,#77749a 55%)}body.night .sun{background:#ffefd0;box-shadow:inset -17px 0 0 #444b77,0 0 0 9px #ffefd02d}body.night .game-window{background:#555477}body.night .cloud,body.night .cloud.cloud-2{background:#a4a2c0;box-shadow:17px -15px 0 #a4a2c0,40px -8px 0 #a4a2c0,12px 8px 0 #a4a2c0}body.night .marquee{background:#856c9b}body.night .match-section{background:#465f62}body.night .match-art{background:#3a5666}body.night .footer{background:#30344e}body.night .cat-open{color:#e8c5fb}body.night .filter.active,body.night .mood-button.selected{background:#876cb2}body.night .cat-mood{color:#debbd1}body.night .game-note{color:#292b43}body.night .modal-tags span{background:#4c4a6b}
+    @keyframes cat-breathe{0%,100%{translate:0 0}50%{translate:0 -5px}}@keyframes jump{0%,100%{translate:0 0}40%{translate:0 -24px}70%{translate:0 -8px}}@keyframes drift{to{translate:15px 0}}@keyframes heart-float{to{translate:0 -105px;opacity:0}}@keyframes pulse{50%{box-shadow:0 0 0 6px #dbf1d770}}@keyframes marquee{to{transform:translateX(-50%)}}
+    @media(max-width:950px){nav{gap:16px}.hero{gap:28px}.hero h1{font-size:clamp(33px,4.9vw,52px)}.game-window{height:445px}.hero-cat{width:205px}.speech{left:17px}.match-copy{padding:44px 30px}}@media(max-width:760px){.site-shell{width:min(100% - 34px,580px)}.topbar{height:75px}nav{display:none}.nav-cta{display:none}.hero{padding:26px 0 75px;grid-template-columns:1fr;gap:37px}.hero h1{font-size:clamp(36px,8vw,53px)}.hero-stats{margin-top:30px}.game-wrap{margin:0 10px 0 0}.game-window{height:440px}.section{padding:77px 0}.section-heading{align-items:start;flex-direction:column;gap:10px}.cats-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}.cat-art{height:160px}.cat-art svg{width:135px;height:135px}.cat-content{padding:14px}.cat-topline h3{font-size:18px}.cat-age{font-size:10px}.cat-bottom{align-items:end}.match-section{grid-template-columns:1fr;margin-bottom:85px}.match-art{border-left:0;border-top:3px solid var(--ink);min-height:300px}.match-sprite{width:210px}}@media(max-width:480px){.site-shell{width:calc(100% - 28px)}.brand{font-size:10px;gap:8px}.brand-mark{width:37px;height:37px}.hero h1{font-size:36px;letter-spacing:-1.6px}.intro{font-size:14px}.hero-actions .btn{padding:11px 12px;font-size:12px}.hero-stats{gap:14px}.stat-sep{display:none}.game-window{height:400px}.hero-cat{width:185px;bottom:60px}.speech{font-size:8px;top:77px}.sun{right:32px;width:60px;height:60px}.game-note{right:-8px;bottom:-31px;font-size:8px}.cats-grid{grid-template-columns:1fr}.cat-art{height:200px}.cat-art svg{width:172px;height:172px}.cat-content{padding:18px}.cat-topline h3{font-size:21px}.match-copy{padding:37px 22px}.footer-inner{align-items:start;flex-direction:column}.footer-right{text-align:left}.section-heading h2,.match-copy h2{font-size:31px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+  /* PIXEL PAWS / ARCADE EDITION — high-energy, hard-edged 90s pixel palette */
+:root{
+  --cream:#6234dc;--paper:#fff9e7;--ink:#211543;--muted:#51456f;
+  --purple:#5c30de;--pink:#ff5c9d;--peach:#ffac6b;--mint:#62e6b8;
+  --gold:#ffdd49;--line:#211543;--shadow:#211543;
+  --arcade:#6234dc;--electric:#4ce9f5;--sunny:#ffe14a;--candy:#ff5a98;
+}
+body{
+  background-color:var(--arcade);
+  background-image:linear-gradient(#ffffff0b 1px,transparent 1px),linear-gradient(90deg,#ffffff0b 1px,transparent 1px);
+  background-size:28px 28px;
+}
+::selection{background:#ffe14a;color:#211543}
+.grain{opacity:.04}
+.site-shell{width:min(1180px,calc(100% - 60px))}
+.topbar{height:96px;position:relative;z-index:10}
+.topbar:after{content:"";height:3px;position:absolute;bottom:0;left:0;right:0;background:repeating-linear-gradient(90deg,#ffdd49 0 20px,transparent 20px 28px,#4ce9f5 28px 48px,transparent 48px 56px)}
+.brand{color:#fffaf1;font-size:14px;line-height:1.6;text-shadow:3px 3px 0 #29135f}
+.brand-mark{background:#ffdd49;border-color:#211543;box-shadow:5px 5px 0 #211543;transform:rotate(-5deg)}
+.brand-mark svg path:first-child{fill:#211543}.brand-mark svg path:last-child{fill:#ffdd49}
+nav a{color:#fff9f4;font-size:13px;font-weight:700;text-shadow:2px 2px 0 #3a1b88}
+nav a:hover{color:var(--sunny)}
+.mode-button,.sound-button{background:#4ce9f5;color:#211543;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink)}
+.nav-cta{background:var(--sunny);color:#211543;border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);font-weight:800}
+.hero{padding:62px 0 98px;gap:58px;position:relative}
+.hero:before{content:"✦";position:absolute;top:26px;left:49%;color:#ffdd49;font:35px var(--pixel);transform:rotate(15deg);text-shadow:6px 6px 0 #2d145f;animation:twinkle 2s steps(2) infinite;pointer-events:none}
+.hero:after{content:"+";position:absolute;bottom:76px;left:44%;color:#59f7df;font:35px var(--pixel);transform:rotate(-15deg);pointer-events:none}
+.eyebrow{background:var(--electric);color:var(--ink);font-size:9px;border:3px solid var(--ink);box-shadow:5px 5px 0 #2a155e;padding:12px 14px}
+.live-dot{background:#ff407c;box-shadow:0 0 0 3px #fff5d8}
+.hero h1{color:#fff9ee;font-size:clamp(42px,5.1vw,70px);line-height:1.37;letter-spacing:-2.5px;text-shadow:5px 5px 0 #382084;margin-top:31px}
+.hero h1 em{color:#ffe451;text-shadow:5px 5px 0 #351476}
+.hero h1 em::after{height:11px;bottom:6px;background:#ff5a98;z-index:-1}
+.intro{color:#f2e6ff;max-width:495px;font-size:15px;line-height:2.1;font-weight:500}
+.btn{border-width:3px;box-shadow:6px 6px 0 var(--ink);font-weight:800;min-height:53px}
+.btn:hover{box-shadow:9px 9px 0 var(--ink)}
+.btn-primary{background:#ffe14a;color:#211543}
+.btn-secondary{background:#ff65a0;color:#211543}
+.hero-stats{margin-top:42px;gap:22px}
+.stat{color:#fff9ed;gap:9px}.stat-icon{font-size:25px;filter:drop-shadow(2px 3px 0 #2b155e)}
+.stat b{color:#ffe14a;text-shadow:3px 3px 0 #28114f}
+.stat small{color:#e4d8ff;font-weight:600}.stat-sep{background:#bb9fff;height:37px;width:2px;opacity:.65}
+.arcade-sticker{position:absolute;z-index:7;pointer-events:none;display:grid;place-items:center;color:var(--ink);border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);font:9px/1.8 var(--pixel);text-align:center}
+.arcade-sticker.one{width:80px;height:67px;left:-32px;top:78px;background:#ffe14a;transform:rotate(-13deg);animation:wiggle 3s steps(4) infinite}
+.arcade-sticker.two{width:80px;height:51px;right:-18px;top:-24px;background:#ff69ab;transform:rotate(9deg)}
+.game-wrap:before{inset:25px -18px -18px 19px;background:#ff5a98;border:4px solid var(--ink);box-shadow:11px 11px 0 #29135d}
+.game-window{height:496px;border:4px solid var(--ink);background:#ffab72;box-shadow:9px 9px 0 #2b165e}
+.game-top{height:46px;background:#ffe353;border-bottom:4px solid var(--ink)}
+.game-top .pixel{font-size:10px}
+.game-lights i{border-color:#211543;width:12px;height:12px}
+.sky{inset:46px 0 110px;background:linear-gradient(#58d8fb 0 54%,#a2edfc 54% 100%)}
+.sky:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.25;background-image:linear-gradient(#ffffff80 1px,transparent 1px),linear-gradient(90deg,#ffffff80 1px,transparent 1px);background-size:24px 24px}
+.sun{background:#ffe14a;box-shadow:0 0 0 8px #fff2a5,0 0 0 16px #ffe14a55}
+.cloud{background:#fff7eb;box-shadow:17px -15px 0 #fff7eb,40px -8px 0 #fff7eb,12px 8px 0 #fff7eb}
+.cloud.cloud-2{background:#fff7eb;box-shadow:17px -15px 0 #fff7eb,40px -8px 0 #fff7eb,12px 8px 0 #fff7eb}
+.building{background:#7048cf;border-color:#32206b}.building:nth-child(2){background:#a569ee}.building:nth-child(3){background:#5b42bb}.building:nth-child(4){background:#8754db}.building:nth-child(5){background:#5f53be}.building:nth-child(6){background:#724fcb}
+.building:after{background:repeating-linear-gradient(90deg,#ffe872 0 9px,transparent 9px 20px);opacity:1}
+.room-floor{background:#f48e85;border-top:4px solid var(--ink)}
+.room-floor:after{background:repeating-linear-gradient(90deg,transparent 0 56px,#d5697b 56px 60px,transparent 60px 112px);opacity:.75}
+.floor-rug{background:#ffe35a;border:3px solid var(--ink);box-shadow:0 6px 0 #af566e}
+.shelf{background:#6940bc;box-shadow:0 8px 0 #df7191}
+.shelf:before{background:#40d5a8;box-shadow:23px 5px 0 -1px #ff5a98,46px -4px 0 -1px #ffe14a}
+.plant .pot{background:#ffda4a}.plant .leaf{background:#40ca8b;border-color:#23735e}
+.hero-cat{width:258px;filter:drop-shadow(0 11px 0 #57295f7d)}
+.speech{top:94px;left:25px;background:#fff9e8;border-width:3px;box-shadow:6px 6px 0 #211543;color:#211543}
+.level-pill{background:#ffe14a;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);color:#211543}
+.feed-btn{background:#4ce9f5;color:#211543;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);font-weight:800}
+.feed-btn:hover{background:#ffe14a}
+.game-note{background:#ffe14a;border:3px solid var(--ink);box-shadow:5px 5px 0 #261254;color:#211543}
+.pixel-deco{position:absolute;z-index:4;pointer-events:none;font-family:var(--pixel);font-size:24px;line-height:1;animation:twinkle 2s steps(2) infinite}
+.pixel-deco.a{top:142px;right:26px;color:#fff1a0}.pixel-deco.b{bottom:147px;left:20px;color:#ffe14a;animation-delay:1s}.pixel-deco.c{top:70px;left:38%;color:#ff5c9d;font-size:17px;animation-delay:.5s}
+.marquee{background:#ffe14a;border-block:4px solid var(--ink);box-shadow:0 6px 0 #271352}
+.marquee-track{padding:18px 0}.marquee span{font-size:10px;color:#211543}
+.section{position:relative;padding:98px 0 108px;background:#fff4d9;box-shadow:0 0 0 100vmax #fff4d9;clip-path:inset(0 -100vmax)}
+.section:before{content:"";position:absolute;left:0;top:0;right:0;height:18px;background:repeating-linear-gradient(90deg,#ff5a98 0 18px,#ffe14a 18px 36px,#4ce9f5 36px 54px,#7842e0 54px 72px);border-bottom:3px solid var(--ink)}
+.section:after{content:"✳";position:absolute;right:3px;top:40px;font:50px var(--pixel);color:#ff5a98;transform:rotate(20deg);opacity:.9;pointer-events:none}
+.overline{color:#8c33c6;font-size:10px;font-weight:700;letter-spacing:0}
+.section-heading h2{color:var(--ink);font-weight:800;font-size:clamp(33px,3.8vw,46px)}
+.section-heading p{color:#564765;font-weight:600}
+.filters{margin-bottom:29px;gap:11px}
+.filter{background:#fffdf4;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);font-weight:800;padding:10px 17px;color:#211543}
+.filter:hover{background:#a6f3ee;transform:translate(-1px,-1px)}
+.filter.active{background:#ff5a98;color:#211543;box-shadow:5px 5px 0 var(--ink)}
+.cat-card{background:#fffdf4;border:3px solid #211543;box-shadow:7px 7px 0 #211543;position:relative}
+.cat-card:hover,.cat-card.highlight{box-shadow:11px 12px 0 #211543}
+.cat-art{height:215px;background-color:#ff89b2!important;background-image:linear-gradient(45deg,#ffffff21 25%,transparent 25%,transparent 75%,#ffffff21 75%),linear-gradient(45deg,#ffffff21 25%,transparent 25%,transparent 75%,#ffffff21 75%)!important;background-position:0 0,12px 12px;background-size:24px 24px;border-bottom:4px solid var(--ink)}
+.cat-card:nth-child(2) .cat-art{background-color:#79def1!important}
+.cat-card:nth-child(3) .cat-art{background-color:#ffd25d!important}
+.cat-card:nth-child(4) .cat-art{background-color:#a9e5ac!important}
+.cat-card:nth-child(5) .cat-art{background-color:#c5a5f2!important}
+.cat-card:nth-child(6) .cat-art{background-color:#ffb878!important}
+.cat-art:before{border:4px dashed #fff9eebd;width:185px;height:185px;border-radius:0;transform:rotate(12deg)}
+.cat-art:after{background:#21154335;border-radius:0;height:9px}
+.cat-art svg{width:177px;height:177px;filter:drop-shadow(4px 6px 0 #21154335)}
+.cat-number{background:#ffe14a;border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink)}
+.fav-button{background:#fffdf4;border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink);color:#211543}
+.fav-button[aria-pressed=true]{background:#ff5a98;color:#211543}
+.cat-content{padding:22px}
+.cat-topline h3{color:#211543;font-size:22px;font-weight:800}.cat-age{background:#ffeeb0;color:#211543;border:2px solid #211543;font-weight:700}
+.cat-personality{color:#5c5164;font-weight:500;min-height:25px}
+.cat-bottom{border-top:2px dashed #d5bfd1}
+.cat-mood{color:#8035c7;font-size:8px}
+.cat-open{color:#6331cc;font-weight:800}
+.match-section{background:#58e5bf;border:4px solid var(--ink);box-shadow:11px 11px 0 #25114b;margin-top:92px;margin-bottom:105px;position:relative}
+.match-section:before{content:"BONUS STAGE ✦";position:absolute;top:-23px;left:25px;background:#ffe14a;color:#211543;border:3px solid #211543;box-shadow:4px 4px 0 #211543;padding:9px 14px;font:9px var(--pixel);z-index:3}
+.match-copy{padding:66px 51px}
+.match-copy h2{color:#211543;font-weight:800;font-size:clamp(33px,3.8vw,46px)}
+.match-copy p{color:#26483e;font-weight:600}
+.mood-button{background:#fff9df;color:#211543;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);font-weight:800}
+.mood-button:hover,.mood-button.selected{background:#ff5a98;transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+.match-result{color:#211543}
+.match-art{background-color:#5b36d1;background-image:linear-gradient(#ffffff15 2px,transparent 2px),linear-gradient(90deg,#ffffff15 2px,transparent 2px);background-size:24px 24px;border-left:4px solid var(--ink)}
+.match-art:before{border:4px dashed #ffe14a;inset:26px;opacity:.8}
+.match-art:after{background:#ff5a98;color:#211543;border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink)}
+.match-sprite{filter:drop-shadow(12px 13px 0 #24105388)}
+.match-spark{color:#ffe14a}
+.footer{background:#231448;border-top:5px solid #ffe14a;color:#fff6e7;padding:45px 0}
+.footer .brand{color:#fff8e7}.footer p{color:#e3d5fd;font-weight:500}.footer-right{color:#f3e6ff}.footer-heart{color:#ff75ae}
+dialog{background:#fff9e8;border:4px solid var(--ink);box-shadow:13px 13px 0 #24124f;color:#211543}
+dialog::backdrop{background:#140b36bb;backdrop-filter:blur(4px)}
+.modal-copy h3{color:#211543}.modal-copy p{color:#4a4060}.modal-tags span{background:#ffe14a;color:#211543;border-width:2px}.modal-close{background:#ffe14a;color:#211543}
+.toast{background:#211543;color:#ffe14a;border:3px solid #ffe14a;box-shadow:5px 5px 0 #ff5a98}
+body.night{--cream:#1e1741;--paper:#2e2459;--ink:#ffeccc;--muted:#d4c1e9;--line:#ffeccc;--shadow:#ffeccc;--arcade:#211443;color:#fff5e7;background-color:#211443;background-image:linear-gradient(#a36aff17 1px,transparent 1px),linear-gradient(90deg,#a36aff17 1px,transparent 1px)}
+body.night .topbar:after{background:repeating-linear-gradient(90deg,#ffe14a 0 20px,transparent 20px 28px,#4ce9f5 28px 48px,transparent 48px 56px)}
+body.night .brand-mark,body.night .btn-primary{background:#ffe14a;color:#211543}
+body.night .hero h1{color:#fff9ef}.night .intro,.night .stat small{color:#e3d4ff}
+body.night .eyebrow{background:#4ce9f5;color:#211543}
+body.night .nav-cta{background:#ffe14a;color:#211543}
+body.night .mode-button{background:#4ce9f5;color:#211543}
+body.night .btn-secondary{background:#ff5a98;color:#211543}
+body.night .game-top{background:#ffe14a;color:#211543}
+body.night .game-window{background:#7442ac}
+body.night .sky{background:linear-gradient(#202859 0 55%,#66458d 55%)}
+body.night .sun{background:#ffe5ad;box-shadow:inset -17px 0 0 #202859,0 0 0 9px #ffdfab55}
+body.night .cloud,body.night .cloud.cloud-2{background:#a49bde;box-shadow:17px -15px 0 #a49bde,40px -8px 0 #a49bde,12px 8px 0 #a49bde}
+body.night .marquee{background:#ffe14a}.night .marquee span{color:#211543}
+body.night .section{background:#29204c;box-shadow:0 0 0 100vmax #29204c}
+body.night .section-heading h2{color:#fff5e7}
+body.night .section-heading p{color:#e4d6fa}
+body.night .overline{color:#f5a6fc}
+body.night .filter{background:#393065;color:#fff9eb;border-color:#ffeccc;box-shadow:4px 4px 0 #110a2f}
+body.night .filter.active{background:#ff5a98;color:#211543}
+body.night .cat-card{background:#342957;border-color:#ffe9bf;box-shadow:7px 7px 0 #0f082c}
+body.night .cat-card:hover{box-shadow:11px 12px 0 #0f082c}
+body.night .cat-topline h3{color:#fff7ed}
+body.night .cat-age{background:#ffe14a;color:#211543;border-color:#211543}
+body.night .cat-personality{color:#e8dcf3}
+body.night .cat-bottom{border-color:#6f5e93}
+body.night .cat-mood{color:#ffb6ef}
+body.night .cat-open{color:#82f4ec}
+body.night .cat-number{background:#ffe14a;color:#211543;border-color:#211543}
+body.night .fav-button{background:#fff9ed;color:#211543;border-color:#211543}
+body.night .fav-button[aria-pressed=true]{background:#ff5a98;color:#211543}
+body.night .match-section{background:#226e70;border-color:#ffe9bf;box-shadow:11px 11px 0 #12092d}
+body.night .match-section:before{color:#211543;border-color:#211543}
+body.night .match-copy h2{color:#fff9ef}.night .match-copy p{color:#e6fff7}
+body.night .match-art{background-color:#47318f;border-color:#ffe9bf}
+body.night .mood-button{background:#423766;color:#fff9ed;border-color:#fff0d7}
+body.night .mood-button.selected{background:#ff5a98;color:#211543}
+body.night .match-result{color:#fff9e7}
+body.night .footer{background:#140b30}
+body.night dialog{background:#302451;color:#fff7ef;border-color:#ffeccc}
+body.night .modal-copy h3{color:#fff9ef}.night .modal-copy p{color:#e0d4ef}
+body.night .modal-close{background:#ffe14a;color:#211543}
+body.night .modal-tags span{background:#ffe14a;color:#211543;border-color:#211543}
+body.night .level-pill{background:#ffe14a;color:#211543;border-color:#211543}
+body.night .feed-btn{background:#4ce9f5;color:#211543;border-color:#211543}
+body.night .speech{background:#fff9e8;color:#211543;border-color:#211543}
+body.night .game-note{background:#ffe14a;color:#211543;border-color:#211543}
+@keyframes twinkle{0%,100%{opacity:1;transform:scale(1) rotate(15deg)}50%{opacity:.45;transform:scale(.8) rotate(15deg)}}
+@keyframes wiggle{0%,100%{transform:rotate(-13deg)}50%{transform:rotate(-6deg)}}
+@media(max-width:950px){.hero{gap:32px}.hero-cat{width:222px}.arcade-sticker.one{left:-12px;top:68px}.arcade-sticker.two{right:-8px}}
+@media(max-width:760px){.site-shell{width:min(100% - 34px,580px)}.topbar{height:77px}.hero{padding:38px 0 85px;gap:48px}.hero:before{left:89%;top:14px}.hero:after{display:none}.hero h1{font-size:clamp(39px,8.2vw,56px)}.hero-stats{margin-top:33px}.arcade-sticker.one{left:-8px;top:65px;width:67px;height:54px;font-size:8px}.arcade-sticker.two{right:-8px;top:-18px}.section{padding:82px 0 87px}.section:after{font-size:28px;top:33px}.cat-art{height:178px}.cat-art svg{width:146px;height:146px}.match-section{margin-top:64px;margin-bottom:82px}.match-copy{padding:48px 30px}.match-art{border-left:0;border-top:4px solid var(--ink)}}
+@media(max-width:480px){.site-shell{width:calc(100% - 28px)}.brand{font-size:11px}.hero h1{font-size:39px}.intro{font-size:14px}.hero-actions{gap:11px}.hero-actions .btn{padding:11px 12px;font-size:12px}.hero-stats{gap:13px}.stat-icon{font-size:20px}.stat small{font-size:10px}.stat b{font-size:12px}.game-window{height:465px}.game-wrap:before{inset:20px -9px -12px 13px}.hero-cat{width:195px;bottom:63px}.sun{right:32px;width:60px;height:60px}.speech{left:14px;top:95px}.game-note{right:-5px;bottom:-31px;font-size:8px}.arcade-sticker.one{left:-5px;top:75px}.cat-art{height:202px}.cat-art svg{width:177px;height:177px}.cat-content{padding:18px}.match-copy{padding:42px 22px}.section-heading h2,.match-copy h2{font-size:32px}.footer-inner{align-items:start;flex-direction:column}.footer-right{text-align:left}}
+@media(prefers-reduced-motion:reduce){.arcade-sticker,.pixel-deco{animation:none!important}}
+
+  </style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<header class="site-shell topbar">
+  <a class="brand" href="#home" aria-label="Pixel Paws กลับด้านบน"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#fff5df" d="M2 5h2V2h2v2h4V2h2v3h2v7h-2v2H4v-2H2z"/><path fill="#292b43" d="M5 8h2v2H5zm5 0h2v2h-2zM7 11h2v1H7z"/></svg></span><span>PIXEL<br>PAWS<span style="color:#bc7893">.</span></span></a>
+  <nav aria-label="เมนูหลัก"><a href="#home">หน้าแรก</a><a href="#cats">รู้จักน้องแมว</a><a href="#match">จับคู่แมว</a></nav>
+  <div class="top-right"><button class="mode-button" id="modeBtn" aria-label="เปลี่ยนเป็นโหมดกลางคืน" title="สลับกลางวัน / กลางคืน">☾</button><a class="nav-cta" href="#cats">สำรวจเมืองแมว ↗</a></div>
+</header>
+<main>
+<section id="home" class="hero site-shell" aria-labelledby="heroTitle">
+  <div><span class="eyebrow"><span class="live-dot"></span> WELCOME TO THE CAT ARCADE</span><h1 id="heroTitle">เมืองเล็ก ๆ<br>ที่มี<span> </span><em>แมว</em><br>รอคุณอยู่ <span aria-hidden="true">✳</span></h1><p class="intro">แวะพักจากโลกที่วุ่นวาย แล้วมาทำความรู้จักเพื่อนตัวจิ๋วในโลกพิกเซล ที่ทุก ๆ การคลิกอาจทำให้คุณยิ้มได้มากขึ้นอีกนิด ♡</p><div class="hero-actions"><a href="#cats" class="btn btn-primary">↗ รู้จักน้องแมว</a><button id="heroFeed" class="btn btn-secondary" type="button">🍪 ให้อาหารน้อง +1</button></div><div class="hero-stats"><div class="stat"><span class="stat-icon">🐈</span><div><b>06</b><small>น้องแมวประจำเมือง</small></div></div><div class="stat-sep"></div><div class="stat"><span class="stat-icon">♡</span><div><b id="favStat">00</b><small>แมวที่คุณถูกใจ</small></div></div><div class="stat-sep"></div><div class="stat"><span class="stat-icon">✦</span><div><b id="treatStat">00</b><small>ขนมที่ให้น้อง</small></div></div></div></div>
+  <div class="game-wrap"><span class="arcade-sticker one" aria-hidden="true">100%<br>MEOW!</span><span class="arcade-sticker two" aria-hidden="true">NEW! ✦</span><div class="game-window" aria-label="ฉากเกมพิกเซล แมวนั่งอยู่ในห้องริมหน้าต่าง"><div class="game-top"><span class="pixel">♥ CAT_ARCADE.EXE</span><span class="game-lights" aria-hidden="true"><i></i><i></i><i></i></span></div><div class="sky"><div class="sun"></div><div class="cloud"></div><div class="cloud cloud-2"></div><div class="buildings"><i class="building"></i><i class="building"></i><i class="building"></i><i class="building"></i><i class="building"></i><i class="building"></i></div></div><span class="pixel-deco a" aria-hidden="true">✦</span><span class="pixel-deco b" aria-hidden="true">✳</span><span class="pixel-deco c" aria-hidden="true">+</span><div class="room-floor"></div><div class="shelf"></div><div class="plant" aria-hidden="true"><i class="stem"></i><i class="pot"></i><i class="leaf"></i><i class="leaf"></i><i class="leaf"></i></div><div class="floor-rug"></div><div class="speech" id="speech">MEOW! ♡</div><div id="heroCat" class="hero-cat" role="button" tabindex="0" aria-label="คลิกเพื่อเล่นกับแมว"></div><div class="game-ui"><span class="level-pill" id="levelLabel">LV.01 • FRIEND</span><button class="feed-btn" id="gameFeed" type="button">+ FEED 🍪</button></div></div><div class="game-note">✦ CLICK TO PET<br>+ GET XP!</div></div>
+</section>
+<div class="marquee" aria-hidden="true"><div class="marquee-track"><span>✳ MEOW MEOW CLUB ✳ TAKE A LITTLE PAWS ✳ YOU ARE PURR-FECT ✳</span><span>✳ MEOW MEOW CLUB ✳ TAKE A LITTLE PAWS ✳ YOU ARE PURR-FECT ✳</span></div></div>
+<section id="cats" class="section site-shell" aria-labelledby="catsTitle"><div class="section-heading"><div><div class="overline">01 / MEET THE RESIDENTS</div><h2 id="catsTitle">ทำความรู้จักชาวเมือง <span aria-hidden="true">🐾</span></h2></div><p>เลือกน้องที่ตรงใจ แล้วกด ♡ เก็บไว้ในใจได้เลย</p></div><div id="filters" class="filters" role="group" aria-label="กรองน้องแมว"><button class="filter active" data-filter="all" aria-pressed="true">ทั้งหมด ✳</button><button class="filter" data-filter="playful" aria-pressed="false">สายซน ✦</button><button class="filter" data-filter="calm" aria-pressed="false">สายชิล ☁</button><button class="filter" data-filter="sleepy" aria-pressed="false">สายนอน ☾</button><button class="filter" data-filter="liked" aria-pressed="false">ถูกใจ ♡</button></div><div class="cats-grid" id="catGrid" aria-live="polite"></div></section>
+<section id="match" class="match-section site-shell" aria-labelledby="matchTitle"><div class="match-copy"><div class="overline">02 / FIND YOUR PURR-FECT MATCH</div><h2 id="matchTitle">วันนี้คุณอยากมี<br>เพื่อนแบบไหน?</h2><p>ไม่ต้องคิดเยอะ ลองเลือกอารมณ์ของคุณ แล้วให้เมืองแมวแนะนำเพื่อนสี่ขาที่น่าจะเข้ากันได้</p><div class="mood-buttons" role="group" aria-label="เลือกอารมณ์ของคุณ"><button class="mood-button" type="button" data-mood="playful">⚡ อยากเล่น</button><button class="mood-button" type="button" data-mood="calm">🍵 อยากพัก</button><button class="mood-button" type="button" data-mood="sleepy">☾ อยากนอน</button></div><div id="matchResult" class="match-result" aria-live="polite">เลือกอารมณ์ด้านบนเพื่อค้นหาแมวคู่ใจ ✳</div></div><div class="match-art"><span class="match-spark a">✳</span><div class="match-sprite" id="matchSprite" aria-label="ภาพแมวพิกเซล"></div><span class="match-spark b">✦</span></div></section>
+</main>
+<footer class="footer"><div class="footer-inner site-shell"><div><a class="brand" href="#home"><span class="brand-mark" aria-hidden="true">♡</span><span>PIXEL<br>PAWS.</span></a><p>แมวพิกเซลตัวเล็ก ๆ ที่อยากให้วันของคุณดีขึ้น</p></div><div class="footer-right">MADE WITH <span class="footer-heart">♥</span> & PIXELS<br>© 2026 PIXEL PAWS / ARCADE EDITION</div></div></footer>
+<dialog id="catDialog" aria-labelledby="dialogName"><div id="dialogArt" class="modal-art"><button class="modal-close" id="modalClose" type="button" aria-label="ปิดหน้าต่าง">×</button></div><div class="modal-copy"><div class="overline">♡ MEET YOUR NEW FRIEND</div><h3 id="dialogName"></h3><p id="dialogDescription"></p><div class="modal-tags" id="dialogTags"></div><button class="btn btn-primary" id="modalLike" type="button">♡ เก็บน้องไว้ในใจ</button></div></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(() => {
+  'use strict';
+  const cats = [
+    {id:'momo',name:'โมโม่',age:'1 ปี',trait:'ตัวตึงประจำเมือง ชอบวิ่งไล่แสงแดด',mood:'playful',label:'PLAYFUL',bg:'#f2c5b4',fur:'#f6c88d',shade:'#dc9f71',inner:'#e99ca2',collar:'#d76578',mark:'#b97656',desc:'โมโม่ชอบวิ่งเล่นกับของเล่นชิ้นโปรด และมักจะเป็นตัวแรกที่วิ่งมาทักทายทุกคน ถ้าวันนี้อยากมีเพื่อนสนุก ๆ โมโม่พร้อมแล้ว!'},
+    {id:'luna',name:'ลูน่า',age:'2 ปี',trait:'ชอบฟังฝนตก แล้วนั่งมองนอกหน้าต่าง',mood:'calm',label:'CHILL',bg:'#c9c8e9',fur:'#e5e6ee',shade:'#b6bbd4',inner:'#db9ba9',collar:'#a48bd0',mark:'#9c9ab9',desc:'ลูน่าเป็นแมวเงียบ ๆ ที่ชอบนั่งข้างหน้าต่าง มองเมฆผ่านไปอย่างช้า ๆ เหมาะกับวันที่คุณอยากมีใครสักตัวนั่งอยู่ข้างกัน'},
+    {id:'bao',name:'เปาเปา',age:'8 เดือน',trait:'กินเก่ง นอนเก่ง และกอดเก่งที่สุด',mood:'sleepy',label:'SLEEPY',bg:'#edc8a6',fur:'#f8edd6',shade:'#dcc7ad',inner:'#e9aab1',collar:'#a5b59e',mark:'#bfae99',desc:'เปาเปามีความฝันอันยิ่งใหญ่คือการนอนให้ครบทุกมุมของบ้าน น้องเป็นเพื่อนที่ดีในวันสบาย ๆ และเชี่ยวชาญการงีบยามบ่าย'},
+    {id:'tofu',name:'เต้าหู้',age:'1 ปี',trait:'ชอบกล่องกระดาษและการผจญภัย',mood:'playful',label:'PLAYFUL',bg:'#bcd6be',fur:'#dca788',shade:'#b87963',inner:'#dc99a4',collar:'#f1d38c',mark:'#926454',desc:'เต้าหู้มองทุกกล่องเป็นปราสาท และทุกซอกเป็นดินแดนใหม่ พร้อมจะชวนคุณออกไปสำรวจโลกเล็ก ๆ ที่น่าตื่นเต้นเสมอ'},
+    {id:'pudding',name:'พุดดิ้ง',age:'3 ปี',trait:'สายอ้อน ชอบนั่งเฝ้าตอนคุณทำงาน',mood:'calm',label:'CHILL',bg:'#f0cfbf',fur:'#c0a0ae',shade:'#967b94',inner:'#e4a9b2',collar:'#b6cf9c',mark:'#755e78',desc:'พุดดิ้งจะนอนข้างโต๊ะทำงาน ไม่รบกวน แต่พร้อมส่งสายตาให้กำลังใจเสมอ เป็นผู้เชี่ยวชาญด้านการอยู่ข้าง ๆ แบบไม่ต้องพูดอะไร'},
+    {id:'cookie',name:'คุกกี้',age:'2 ปี',trait:'สะสมหมอนนุ่ม ๆ และแอบหลับทุกที่',mood:'sleepy',label:'SLEEPY',bg:'#d9d1ed',fur:'#dbb288',shade:'#b48967',inner:'#e6a0a3',collar:'#b8b1e5',mark:'#855e4c',desc:'คุกกี้คิดว่าเวลานอนคือเวลาที่ดีที่สุดของวัน และพร้อมแบ่งหมอนอุ่น ๆ ให้คุณเสมอ แค่มีที่นุ่ม ๆ ก็เป็นบ้านได้แล้ว'}
+  ];
+  // The illustration is a hand-built SVG pixel sprite: no image requests or external assets.
+  function sprite(cat, name = 'แมวพิกเซล') {
+    const r=(x,y,w,h,fill)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}"/>`;
+    const outline='#343247',fur=cat.fur,shade=cat.shade,inner=cat.inner,mark=cat.mark;
+    let s='';
+    // tail behind body, blocky ears, face, feet, and markings; integer coordinates only.
+    s+=r(44,37,7,5,outline)+r(49,32,6,7,outline)+r(50,30,4,4,fur)+r(46,36,6,6,fur);
+    s+=r(16,35,30,17,outline)+r(19,33,24,19,fur)+r(15,41,5,8,outline)+r(17,38,6,9,fur);
+    s+=r(13,14,10,13,outline)+r(14,11,8,10,outline)+r(16,14,5,9,fur)+r(17,15,3,6,inner);
+    s+=r(39,14,10,13,outline)+r(40,11,8,10,outline)+r(41,14,5,9,fur)+r(42,15,3,6,inner);
+    s+=r(13,22,36,23,outline)+r(16,20,30,24,fur)+r(19,18,24,5,fur)+r(20,24,5,4,mark)+r(37,24,5,4,mark);
+    s+=r(19,31,5,6,outline)+r(38,31,5,6,outline)+r(20,31,3,4,'#ffffff')+r(39,31,3,4,'#ffffff');
+    s+=r(29,36,4,3,inner)+r(27,39,2,2,outline)+r(33,39,2,2,outline)+r(29,40,4,1,outline);
+    s+=r(15,36,3,2,shade)+r(44,36,3,2,shade)+r(9,38,9,1,outline)+r(44,38,9,1,outline)+r(10,42,8,1,outline)+r(44,42,8,1,outline);
+    s+=r(22,44,18,3,cat.collar)+r(29,46,5,5,'#f6d98c')+r(30,47,3,2,outline);
+    s+=r(20,48,9,7,outline)+r(22,48,6,5,fur)+r(34,48,9,7,outline)+r(35,48,6,5,fur)+r(23,53,3,1,shade)+r(37,53,3,1,shade);
+    return `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${name}" shape-rendering="crispEdges">${s}</svg>`;
+  }
+  const storage={get(key,fallback){try{const v=localStorage.getItem(key);return v===null?fallback:JSON.parse(v)}catch{return fallback}},set(key,value){try{localStorage.setItem(key,JSON.stringify(value))}catch{}}};
+  const allIds=new Set(cats.map(c=>c.id));
+  let liked=new Set((Array.isArray(storage.get('pixel-paws-likes',[]))?storage.get('pixel-paws-likes',[]):[]).filter(id=>allIds.has(id)));
+  let treats=Number(storage.get('pixel-paws-treats',0));if(!Number.isFinite(treats)||treats<0)treats=0;treats=Math.min(Math.floor(treats),9999);
+  let currentFilter='all',currentModal=null,toastTimer;
+  const $=id=>document.getElementById(id), grid=$('catGrid'),heroCat=$('heroCat'),matchSprite=$('matchSprite');
+  heroCat.innerHTML=sprite(cats[0],'โมโม่ แมวพิกเซล');matchSprite.innerHTML=sprite(cats[1],'ลูน่า แมวพิกเซล');
+  function updateStats(){$('favStat').textContent=String(liked.size).padStart(2,'0');$('treatStat').textContent=String(treats).padStart(2,'0');$('levelLabel').textContent=`LV.${String(Math.min(99,1+Math.floor(treats/5))).padStart(2,'0')} • FRIEND`}
+  function toast(message){const el=$('toast');el.textContent=message;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2400)}
+  function toggleLike(id){if(liked.has(id))liked.delete(id);else liked.add(id);storage.set('pixel-paws-likes',[...liked]);updateStats();renderCats();if(currentModal===id)updateModalButton();toast(liked.has(id)?'♡ เก็บน้องไว้ในใจแล้ว':'เอาน้องออกจากรายการถูกใจแล้ว')}
+  function renderCats(){const filtered=cats.filter(c=>currentFilter==='all'||(currentFilter==='liked'?liked.has(c.id):c.mood===currentFilter));grid.innerHTML=filtered.length?filtered.map((c,i)=>`<article class="cat-card" id="card-${c.id}"><div class="cat-art" style="--card-bg:${c.bg}"><span class="cat-number">#${String(cats.indexOf(c)+1).padStart(2,'0')}</span><button class="fav-button" type="button" aria-label="${liked.has(c.id)?'นำ':'เพิ่ม'}${c.name}${liked.has(c.id)?'ออกจาก':'ใน'}รายการถูกใจ" aria-pressed="${liked.has(c.id)}" data-like="${c.id}">${liked.has(c.id)?'♥':'♡'}</button>${sprite(c,c.name+' แมวพิกเซล')}</div><div class="cat-content"><div class="cat-topline"><h3>${c.name}</h3><span class="cat-age">${c.age}</span></div><p class="cat-personality">${c.trait}</p><div class="cat-bottom"><span class="cat-mood">✳ ${c.label}</span><button class="cat-open" type="button" data-open="${c.id}" aria-label="ดูรายละเอียด${c.name}">รู้จักน้อง ↗</button></div></div></article>`).join(''):'<div class="empty"><div style="font-size:45px">=^･ω･^=</div><h3>ยังไม่มีน้องในหมวดนี้</h3><p>ลองเลือกดูแมวทั้งหมด หรือกด ♡ เก็บแมวที่ชอบก่อนนะ</p><button type="button" id="resetFilter">ดูแมวทั้งหมด ↗</button></div>'}
+  function setFilter(filter){currentFilter=filter;document.querySelectorAll('.filter').forEach(b=>{const on=b.dataset.filter===filter;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on))});renderCats()}
+  $('filters').addEventListener('click',e=>{const b=e.target.closest('button[data-filter]');if(b)setFilter(b.dataset.filter)});
+  grid.addEventListener('click',e=>{const like=e.target.closest('[data-like]'),open=e.target.closest('[data-open]');if(like)toggleLike(like.dataset.like);if(open)openModal(open.dataset.open);if(e.target.id==='resetFilter')setFilter('all')});
+  const dialog=$('catDialog');function updateModalButton(){$('modalLike').textContent=liked.has(currentModal)?'♥ เอาน้องออกจากรายการถูกใจ':'♡ เก็บน้องไว้ในใจ';$('modalLike').setAttribute('aria-pressed',String(liked.has(currentModal)))}
+  function openModal(id){const c=cats.find(x=>x.id===id);if(!c)return;currentModal=id;$('dialogArt').style.background=c.bg;$('dialogArt').querySelector('svg')?.remove();$('dialogArt').insertAdjacentHTML('afterbegin',sprite(c,c.name+' แมวพิกเซล'));$('dialogName').textContent=c.name;$('dialogDescription').textContent=c.desc;$('dialogTags').innerHTML=`<span>✳ ${c.age}</span><span>♡ ${c.label}</span><span>🐾 เพื่อนประจำเมือง</span>`;updateModalButton();if(typeof dialog.showModal==='function')dialog.showModal();else dialog.setAttribute('open','')}
+  function closeModal(){if(typeof dialog.close==='function')dialog.close();else dialog.removeAttribute('open')}
+  $('modalClose').addEventListener('click',closeModal);$('modalLike').addEventListener('click',()=>{if(currentModal)toggleLike(currentModal)});dialog.addEventListener('click',e=>{if(e.target===dialog)closeModal()});dialog.addEventListener('close',()=>{currentModal=null});
+  function feed(){treats=Math.min(treats+1,9999);storage.set('pixel-paws-treats',treats);updateStats();heroCat.classList.remove('feed');void heroCat.offsetWidth;heroCat.classList.add('feed');$('speech').textContent=['MEOW! ♡','YUMMY! ✦','PURR PURR~','THANK YOU!'][treats%4];const heart=document.createElement('span');heart.className='flying-heart';heart.textContent=treats%2?'♥':'✦';heart.style.left=(43+Math.random()*15)+'%';$('heroCat').parentElement.append(heart);setTimeout(()=>heart.remove(),950);if(treats%5===0)toast('LEVEL UP! น้องแมวสนิทกับคุณมากขึ้น ♡')}
+  $('heroFeed').addEventListener('click',feed);$('gameFeed').addEventListener('click',feed);heroCat.addEventListener('click',feed);heroCat.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();feed()}});heroCat.addEventListener('animationend',()=>heroCat.classList.remove('feed'));
+  const suggestions={playful:{id:'momo',msg:'⚡ โมโม่อยากชวนคุณออกไปผจญภัย!'},calm:{id:'luna',msg:'🍵 ลูน่าพร้อมนั่งดูเมฆเป็นเพื่อนคุณ'},sleepy:{id:'bao',msg:'☾ เปาเปาจองหมอนข้าง ๆ คุณไว้แล้ว'}};
+  document.querySelectorAll('.mood-button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.mood-button').forEach(x=>x.classList.toggle('selected',x===b));const choice=suggestions[b.dataset.mood],c=cats.find(x=>x.id===choice.id);$('matchResult').textContent=choice.msg;matchSprite.innerHTML=sprite(c,c.name+' แมวพิกเซล');matchSprite.setAttribute('aria-label',c.name+' แมวพิกเซล');matchSprite.style.animation='none';void matchSprite.offsetWidth;matchSprite.style.animation='';matchSprite.style.cursor='pointer';matchSprite.setAttribute('role','button');matchSprite.tabIndex=0;matchSprite.dataset.cat=c.id;toast(`พบเพื่อนใหม่: ${c.name} ♡`)}));
+  matchSprite.addEventListener('click',()=>{if(matchSprite.dataset.cat)openModal(matchSprite.dataset.cat)});matchSprite.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&matchSprite.dataset.cat){e.preventDefault();openModal(matchSprite.dataset.cat)}});
+  const modeBtn=$('modeBtn');function setNight(on){document.body.classList.toggle('night',on);modeBtn.textContent=on?'☀':'☾';modeBtn.setAttribute('aria-label',on?'เปลี่ยนเป็นโหมดกลางวัน':'เปลี่ยนเป็นโหมดกลางคืน');storage.set('pixel-paws-night',on)}setNight(storage.get('pixel-paws-night',false)===true);modeBtn.addEventListener('click',()=>setNight(!document.body.classList.contains('night')));
+  updateStats();renderCats();
+})();
+</script>
+</body>
+</html>
